@@ -171,6 +171,19 @@ Les permissions sont gérées par service:
 
 ## Déploiement en production
 
+### Déploiement sur Render
+
+Le dépôt contient un Blueprint Render dans `render.yaml`. Dans Render, choisissez **New > Blueprint**, connectez `NabOuat/Dosstracker_Back` et laissez Render lire le Blueprint à la racine du dépôt. Le service utilise `dostracker-api` comme dossier racine, installe `requirements.txt`, démarre avec Uvicorn et contrôle `/health`.
+
+Lors de la création du service, renseignez dans les variables d'environnement Render les valeurs secrètes demandées :
+
+- `SUPABASE_URL`
+- `SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SECRET_KEY` (clé privilégiée, à garder uniquement côté backend)
+- `SECRET_KEY` (une clé JWT aléatoire forte, distincte des clés Supabase)
+
+Le Blueprint configure `ENVIRONMENT=production`, `ALGORITHM=HS256`, `ACCESS_TOKEN_EXPIRE_MINUTES=30` et autorise actuellement le frontend `https://dostracker.vercel.app`. Si le domaine frontend diffère, remplacez `ALLOWED_ORIGINS` par son origine exacte dans le dashboard Render. Après le premier déploiement, définissez dans Vercel du frontend `VITE_API_URL` à l'URL Render du backend, puis redéployez le frontend.
+
 ### Déploiement sur Vercel
 
 1. Dans Vercel, importer le dépôt GitHub `Dosstracker_Back`.

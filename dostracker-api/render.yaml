@@ -5,10 +5,23 @@ services:
     rootDir: dostracker-api
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
+      - key: ENVIRONMENT
+        value: production
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: 30
       - key: ALLOWED_ORIGINS
-        value: http://localhost:5173,http://localhost:3000,https://dostracker.vercel.app,http://dostracker.vercel.app
-      - key: FRONTEND_URL
         value: https://dostracker.vercel.app
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: SECRET_KEY
+        sync: false
