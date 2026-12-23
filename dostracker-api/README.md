@@ -173,7 +173,7 @@ Les permissions sont gérées par service:
 
 ### Déploiement sur Render
 
-Le dépôt contient un Blueprint Render dans `render.yaml`. Dans Render, choisissez **New > Blueprint**, connectez `NabOuat/Dosstracker_Back` et laissez Render lire le Blueprint à la racine du dépôt. Le service utilise `dostracker-api` comme dossier racine, installe `requirements.txt`, démarre avec Uvicorn et contrôle `/health`.
+Le dépôt contient un Blueprint Render dans `render.yaml`. Dans Render, choisissez **New > Blueprint**, connectez `NabOuat/Dosstracker_Back` et laissez Render lire le Blueprint à la racine du dépôt. Le service utilise le plan Free, `dostracker-api` comme dossier racine, installe `requirements.txt`, démarre avec Uvicorn et contrôle `/health`. Le plan Free peut mettre le service en veille après inactivité et entraîner un démarrage à froid.
 
 Lors de la création du service, renseignez dans les variables d'environnement Render les valeurs secrètes demandées :
 
