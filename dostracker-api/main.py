@@ -49,7 +49,14 @@ async def rate_limit_handler(request: Request, exc: RateLimitExceeded):
     )
 
 # Configuration CORS stricte
-ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:3000,https://dostracker.vercel.app,http://dostracker.vercel.app").split(",")
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "ALLOWED_ORIGINS",
+        "http://localhost:5173,http://localhost:3000,https://dostracker.vercel.app,http://dostracker.vercel.app",
+    ).split(",")
+    if origin.strip()
+]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -80,7 +87,7 @@ async def health_check():
     }
 
 # Importer les routers après la création de l'app
-from app.api.v1.endpoints import users, dossiers, proprietaires, auth, sms, debug, auth_enhanced, admin, stats, corrections, apfr, service_dashboard, pieces_jointes
+from app.api.v1.endpoints import users, dossiers, proprietaires, auth, sms, auth_enhanced, admin, stats, corrections, apfr, service_dashboard, pieces_jointes
 
 # Inclure les routers
 app.include_router(auth.router, prefix="/api/v1", tags=["Authentification"])
@@ -95,7 +102,6 @@ app.include_router(pieces_jointes.router, prefix="/api/v1", tags=["Pièces Joint
 app.include_router(service_dashboard.router, prefix="/api/v1", tags=["Service Dashboard"])
 app.include_router(stats.router, prefix="/api/v1", tags=["Statistiques"])
 app.include_router(admin.router, prefix="/api/v1", tags=["Administration"])
-app.include_router(debug.router, prefix="/api/v1", tags=["Debug"])
 
 if __name__ == "__main__":
     import uvicorn

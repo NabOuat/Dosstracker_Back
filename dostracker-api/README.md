@@ -55,12 +55,12 @@ Copier le fichier `.env.example` vers `.env` et remplir les informations nécess
 
 ```
 # Configuration Supabase
-SUPABASE_URL=https://pldminqtbnkeyvhzotda.supabase.co
-SUPABASE_KEY=sb_publishable_y1g-GuL04IDUCzVywknVCg_b-TqEUEJ
-SUPABASE_SERVICE_KEY=dQx9PbXpe0TZJVtk
+SUPABASE_URL=https://<project-ref>.supabase.co
+SUPABASE_PUBLISHABLE_KEY=<cle-publique-supabase>
+SUPABASE_SECRET_KEY=<cle-secrete-supabase>
 
 # Configuration de la base de données PostgreSQL
-DATABASE_URL=postgresql://postgres.pldminqtbnkeyvhzotda:dQx9PbXpe0TZJVtk@aws-1-eu-west-1.pooler.supabase.com:6543/postgres
+DATABASE_URL=<url-postgresql-supabase>
 
 # Configuration JWT
 SECRET_KEY=votre_cle_secrete_tres_securisee_a_changer_en_production
@@ -170,6 +170,27 @@ Les permissions sont gérées par service:
 - ADMIN (4): Accès complet à toutes les fonctionnalités
 
 ## Déploiement en production
+
+### Déploiement sur Vercel
+
+1. Dans Vercel, importer le dépôt GitHub `Dosstracker_Back`.
+2. Définir le dossier racine du projet sur `dostracker-api`.
+3. Ajouter les variables d'environnement suivantes dans Vercel :
+   - `SUPABASE_URL`
+   - `SUPABASE_PUBLISHABLE_KEY`
+   - `SUPABASE_SECRET_KEY`
+   - `SECRET_KEY`
+   - `ALGORITHM=HS256`
+   - `ACCESS_TOKEN_EXPIRE_MINUTES=30`
+   - `ALLOWED_ORIGINS=https://<domaine-du-front>,http://localhost:5173`
+   - `ENVIRONMENT=production`
+   - `SENTRY_DSN` (facultatif)
+   - variables Twilio (facultatif)
+4. Déployer depuis la branche principale.
+
+Le projet contient déjà `api/index.py` et `vercel.json`. Les routes FastAPI sont servies à partir de `/` et `/api/v1/...`.
+
+Point d'attention : les fichiers joints sont actuellement écrits dans `uploads/pieces_jointes`. Sur Vercel, le système de fichiers est temporaire et cette approche ne convient pas à la production. Utiliser Supabase Storage ou un autre stockage persistant avant d'activer les pièces jointes.
 
 Pour le déploiement en production:
 
